@@ -314,7 +314,7 @@ function montarAssinatura(paraCopiar) {
     '<img src="' + logo.url + '" width="' + LOGO_LARGURA + '" height="' + LOGO_ALTURA + '" alt="' + logo.nome + '" style="display:block;border:0;width:' + LOGO_LARGURA + 'px;height:' + LOGO_ALTURA + 'px;min-width:' + LOGO_LARGURA + 'px;max-width:' + LOGO_LARGURA + 'px;min-height:' + LOGO_ALTURA + 'px;max-height:' + LOGO_ALTURA + 'px;" />' + (logo.site ? '</a>' : '') + '</td></tr>' +
   (logo.site ?
   '<tr><td style="' + td + 'padding-top:12px;font-size:12px;line-height:1.6;">' +
-    '<a href="' + SITE_URL + '" style="color:' + COR_TEXTO + ';text-decoration:none;">' + SITE_TEXTO + '</a></td></tr>' : '') +
+    '<a href="' + SITE_URL + '" target="_blank" style="color:' + COR_NOME + ';text-decoration:underline;">' + SITE_TEXTO + '</a></td></tr>' : '') +
 '</table>';
 }
 
