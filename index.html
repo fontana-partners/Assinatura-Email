@@ -198,11 +198,6 @@ button {
         <input id="telefone" inputmode="tel" autocomplete="tel" />
       </div>
 
-      <div class="form-group">
-        <label for="email">E-mail</label>
-        <input id="email" type="email" autocomplete="email" />
-      </div>
-
     </div>
 
     <div class="acoes">
@@ -272,7 +267,6 @@ const COR_FIO = "#B3BCBA"; // fio prata
 const nomeInput = document.getElementById("nome");
 const cargoInput = document.getElementById("cargo");
 const telefoneInput = document.getElementById("telefone");
-const emailInput = document.getElementById("email");
 const signature = document.getElementById("signature");
 
 function esc(t) {
@@ -289,7 +283,6 @@ function montarAssinatura(paraCopiar) {
   const nome = valor(nomeInput, "Nome Sobrenome");
   const cargo = valor(cargoInput, "Cargo");
   const tel = valor(telefoneInput, "(11) 99999-9999");
-  const email = valor(emailInput, "nome@fontanapartners.com.br");
 
   const ph = (campo, cor) => (!paraCopiar && campo.vazio) ? "#BFBFBF" : cor;
   const telLink = "tel:+55" + tel.texto.replace(/\D/g, "");
@@ -302,8 +295,6 @@ function montarAssinatura(paraCopiar) {
   '<tr><td style="padding:0;font-family:Georgia,serif;font-style:italic;font-size:13px;line-height:1.4;color:' + ph(cargo, COR_GRAFITE) + ';">' + esc(cargo.texto) + '</td></tr>' +
   '<tr><td style="' + td + 'padding-top:4px;font-size:12px;line-height:1.6;">' +
     '<a href="' + esc(telLink) + '" style="color:' + ph(tel, COR_TEXTO) + ';text-decoration:none;">' + esc(tel.texto) + '</a></td></tr>' +
-  '<tr><td style="' + td + 'font-size:12px;line-height:1.6;">' +
-    '<a href="mailto:' + esc(email.texto) + '" style="color:' + ph(email, COR_TEXTO) + ';text-decoration:none;">' + esc(email.texto) + '</a></td></tr>' +
   '<tr><td style="' + td + 'padding-top:2px;font-size:12px;line-height:1.6;color:' + COR_GRAFITE + ';">' + esc(CIDADES) + '</td></tr>' +
   '<tr><td style="padding:12px 0 0 0;">' +
     '<table cellpadding="0" cellspacing="0" border="0" width="300" style="border-collapse:collapse;width:300px;"><tr>' +
@@ -346,7 +337,6 @@ window.addEventListener("load", ajustarEscalaPreview);
 empresaSelect.addEventListener("change", atualizar);
 nomeInput.addEventListener("input", atualizar);
 cargoInput.addEventListener("input", atualizar);
-emailInput.addEventListener("input", atualizar);
 
 telefoneInput.addEventListener("input", () => {
   let v = telefoneInput.value.replace(/\D/g, "").slice(0, 11);
@@ -362,7 +352,7 @@ telefoneInput.addEventListener("input", () => {
 
 // ===== Copiar (HTML com links + texto simples) =====
 function textoSimples() {
-  const linhas = [nomeInput.value, cargoInput.value, telefoneInput.value, emailInput.value, CIDADES, logoAtual().nome, logoAtual().site ? SITE_TEXTO : ""];
+  const linhas = [nomeInput.value, cargoInput.value, telefoneInput.value, CIDADES, logoAtual().nome, logoAtual().site ? SITE_TEXTO : ""];
   return linhas.filter(l => l && l.trim()).join("\n");
 }
 
@@ -391,7 +381,6 @@ document.getElementById("copySignature").addEventListener("click", async functio
   if (!nomeInput.value.trim()) faltando.push("Nome");
   if (!cargoInput.value.trim()) faltando.push("Cargo");
   if (!telefoneInput.value.trim()) faltando.push("Telefone");
-  if (!emailInput.value.trim()) faltando.push("E-mail");
   if (faltando.length) {
     alert("Preencha antes de copiar: " + faltando.join(", ") + ".");
     return;
@@ -425,7 +414,6 @@ document.getElementById("reset").addEventListener("click", function (event) {
   nomeInput.value = "";
   cargoInput.value = "";
   telefoneInput.value = "";
-  emailInput.value = "";
   empresaSelect.value = "partners";
   atualizar();
 });
