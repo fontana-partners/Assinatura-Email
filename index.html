@@ -72,7 +72,8 @@ body {
   color: var(--bronze);
 }
 
-.painel input {
+.painel input,
+.painel select {
   height: 48px;
   width: 100%;
   border-radius: 6px;
@@ -84,7 +85,8 @@ body {
   font-size: 15px;
 }
 
-.painel input:focus {
+.painel input:focus,
+.painel select:focus {
   outline: none;
   border-color: var(--bronze);
   box-shadow: 0 0 0 3px rgba(148, 124, 76, 0.35);
@@ -175,6 +177,15 @@ button {
     </div>
 
     <div class="form">
+      <div class="form-group">
+        <label for="empresa">Empresa</label>
+        <select id="empresa">
+          <option value="partners">Fontana Partners</option>
+          <option value="wealth">Fontana Wealth</option>
+          <option value="capital">Fontana Capital</option>
+        </select>
+      </div>
+
       <div class="form-row">
         <div class="form-group">
           <label for="nome">Nome</label>
@@ -242,8 +253,19 @@ button {
 const SITE_URL = "http://fontanapartners.com.br/";
 const SITE_TEXTO = "fontanapartners.com.br";
 const CIDADES = "Rio de Janeiro | São Paulo | Nova Iorque";
-// O logo precisa estar num endereço público para aparecer no e-mail de quem recebe.
-const LOGO_URL = new URL("logo-fontana-partners.png", location.href).href;
+// Logos por empresa. Ficam hospedados neste site para aparecer no e-mail de quem recebe.
+// Para incluir uma empresa: suba o PNG (340 px de largura) e adicione uma linha aqui e uma <option>.
+const LOGOS = {
+  partners: { arquivo: "logo-fontana-partners.png", nome: "Fontana Partners" },
+  wealth:   { arquivo: "logo-fontana-wealth.png",   nome: "Fontana Wealth" },
+  capital:  { arquivo: "logo-fontana-capital.png",  nome: "Fontana Capital" }
+};
+const empresaSelect = document.getElementById("empresa");
+
+function logoAtual() {
+  const l = LOGOS[empresaSelect.value] || LOGOS.partners;
+  return { url: new URL(l.arquivo, location.href).href, nome: l.nome };
+}
 
 // Cores e tamanhos do modelo oficial (Kit de marca v2.08 · 07 Assinatura de e-mail)
 const COR_NOME = "#12302F";
@@ -275,6 +297,7 @@ function montarAssinatura(paraCopiar) {
 
   const ph = (campo, cor) => (!paraCopiar && campo.vazio) ? "#BFBFBF" : cor;
   const telLink = "tel:+55" + tel.texto.replace(/\D/g, "");
+  const logo = logoAtual();
   const td = "padding:0;font-family:Arial,Helvetica,sans-serif;";
 
   return '' +
@@ -292,7 +315,7 @@ function montarAssinatura(paraCopiar) {
     '</tr></table></td></tr>' +
   '<tr><td style="padding:16px 0 0 0;">' +
     '<a href="' + SITE_URL + '" style="text-decoration:none;border:0;">' +
-    '<img src="' + LOGO_URL + '" width="170" height="21" alt="Fontana Partners" style="display:block;border:0;width:170px;height:21px;" /></a></td></tr>' +
+    '<img src="' + logo.url + '" width="170" height="21" alt="' + logo.nome + '" style="display:block;border:0;width:170px;height:21px;" /></a></td></tr>' +
   '<tr><td style="' + td + 'padding-top:12px;font-size:12px;line-height:1.6;">' +
     '<a href="' + SITE_URL + '" style="color:' + COR_TEXTO + ';text-decoration:none;">' + SITE_TEXTO + '</a></td></tr>' +
 '</table>';
@@ -323,6 +346,7 @@ if (window.ResizeObserver) {
 window.addEventListener("load", ajustarEscalaPreview);
 
 // ===== Campos =====
+empresaSelect.addEventListener("change", atualizar);
 nomeInput.addEventListener("input", atualizar);
 cargoInput.addEventListener("input", atualizar);
 emailInput.addEventListener("input", atualizar);
@@ -341,7 +365,7 @@ telefoneInput.addEventListener("input", () => {
 
 // ===== Copiar (HTML com links + texto simples) =====
 function textoSimples() {
-  const linhas = [nomeInput.value, cargoInput.value, telefoneInput.value, emailInput.value, CIDADES, "Fontana Partners", SITE_TEXTO];
+  const linhas = [nomeInput.value, cargoInput.value, telefoneInput.value, emailInput.value, CIDADES, logoAtual().nome, SITE_TEXTO];
   return linhas.filter(l => l && l.trim()).join("\n");
 }
 
@@ -405,6 +429,7 @@ document.getElementById("reset").addEventListener("click", function (event) {
   cargoInput.value = "";
   telefoneInput.value = "";
   emailInput.value = "";
+  empresaSelect.value = "partners";
   atualizar();
 });
 
