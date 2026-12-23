@@ -258,6 +258,10 @@ const LOGOS = {
   partners: { arquivo: "logo-fontana-partners.png", nome: "Fontana Partners" },
   capital:  { arquivo: "logo-fontana-capital.png",  nome: "Fontana Capital" }
 };
+// Tamanho do logo TRAVADO: todas as empresas saem exatamente com 170 x 21 px.
+// Os arquivos PNG têm o mesmo tamanho (340 x 42 px) e a mesma escala de símbolo e nome.
+const LOGO_LARGURA = 170;
+const LOGO_ALTURA = 21;
 const empresaSelect = document.getElementById("empresa");
 
 function logoAtual() {
@@ -313,7 +317,7 @@ function montarAssinatura(paraCopiar) {
     '</tr></table></td></tr>' +
   '<tr><td style="padding:16px 0 0 0;">' +
     '<a href="' + SITE_URL + '" style="text-decoration:none;border:0;">' +
-    '<img src="' + logo.url + '" width="170" height="21" alt="' + logo.nome + '" style="display:block;border:0;width:170px;height:21px;" /></a></td></tr>' +
+    '<img src="' + logo.url + '" width="' + LOGO_LARGURA + '" height="' + LOGO_ALTURA + '" alt="' + logo.nome + '" style="display:block;border:0;width:' + LOGO_LARGURA + 'px;height:' + LOGO_ALTURA + 'px;min-width:' + LOGO_LARGURA + 'px;max-width:' + LOGO_LARGURA + 'px;min-height:' + LOGO_ALTURA + 'px;max-height:' + LOGO_ALTURA + 'px;" /></a></td></tr>' +
   '<tr><td style="' + td + 'padding-top:12px;font-size:12px;line-height:1.6;">' +
     '<a href="' + SITE_URL + '" style="color:' + COR_TEXTO + ';text-decoration:none;">' + SITE_TEXTO + '</a></td></tr>' +
 '</table>';
